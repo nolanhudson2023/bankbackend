@@ -19,7 +19,7 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 // Middleware
-
+//Noted
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(",").map((origin) => origin.trim())
   : [];
@@ -49,16 +49,156 @@ const imagekit = new ImageKit({
 async function sendOtpEmail({ to, firstName, otp }) {
   try {
     await resend.emails.send({
-      from: "BankApp <onboarding@resend.dev>", // or your verified domain
+      from: "First Kevington <support@firstkevington.com>",
       to,
-      subject: "Your OTP Code",
+      subject: "Your Verification Code",
       html: `
-        <div style="font-family: Arial, sans-serif">
-          <h2>Hello ${firstName},</h2>
-          <p>Your OTP code is:</p>
-          <h1 style="letter-spacing: 4px">${otp}</h1>
-          <p>This code expires in <strong>5 minutes</strong>.</p>
-        </div>
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        </head>
+        <body
+          style="
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f8;
+            font-family: Arial, Helvetica, sans-serif;
+          "
+        >
+          <table
+            width="100%"
+            cellpadding="0"
+            cellspacing="0"
+            style="padding: 40px 20px;"
+          >
+            <tr>
+              <td align="center">
+                <table
+                  width="600"
+                  cellpadding="0"
+                  cellspacing="0"
+                  style="
+                    background: #ffffff;
+                    border-radius: 12px;
+                    overflow: hidden;
+                    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+                  "
+                >
+                  <!-- Header -->
+                  <tr>
+                    <td
+                      align="center"
+                      style="
+                        padding: 32px 24px;
+                        background: #0f172a;
+                      "
+                    >
+                      <img
+                        src="https://ik.imagekit.io/xvoqprtjt/logo.png"
+                        alt="First Kevington"
+                        width="140"
+                        style="display: block;"
+                      />
+                    </td>
+                  </tr>
+
+                  <!-- Content -->
+                  <tr>
+                    <td style="padding: 40px 32px;">
+                      <h2
+                        style="
+                          margin: 0 0 16px;
+                          color: #111827;
+                          font-size: 24px;
+                        "
+                      >
+                        Hello ${firstName},
+                      </h2>
+
+                      <p
+                        style="
+                          margin: 0 0 24px;
+                          color: #4b5563;
+                          font-size: 16px;
+                          line-height: 1.6;
+                        "
+                      >
+                        We received a request to verify your account. Use the
+                        verification code below to continue:
+                      </p>
+
+                      <div
+                        style="
+                          text-align: center;
+                          margin: 32px 0;
+                        "
+                      >
+                        <div
+                          style="
+                            display: inline-block;
+                            background: #f8fafc;
+                            border: 1px solid #e5e7eb;
+                            border-radius: 10px;
+                            padding: 18px 32px;
+                            font-size: 32px;
+                            font-weight: 700;
+                            letter-spacing: 8px;
+                            color: #111827;
+                          "
+                        >
+                          ${otp}
+                        </div>
+                      </div>
+
+                      <p
+                        style="
+                          margin: 0 0 12px;
+                          color: #4b5563;
+                          font-size: 15px;
+                        "
+                      >
+                        This code will expire in
+                        <strong>5 minutes</strong>.
+                      </p>
+
+                      <p
+                        style="
+                          margin: 0;
+                          color: #6b7280;
+                          font-size: 14px;
+                          line-height: 1.6;
+                        "
+                      >
+                        If you did not request this code, you can safely ignore
+                        this email. For security reasons, never share this code
+                        with anyone.
+                      </p>
+                    </td>
+                  </tr>
+
+                  <!-- Footer -->
+                  <tr>
+                    <td
+                      style="
+                        padding: 24px 32px;
+                        background: #f9fafb;
+                        border-top: 1px solid #e5e7eb;
+                        text-align: center;
+                        color: #6b7280;
+                        font-size: 13px;
+                      "
+                    >
+                      © ${new Date().getFullYear()} First Kevington. All rights reserved.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </body>
+        </html>
       `,
     });
 
