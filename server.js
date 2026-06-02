@@ -76,7 +76,7 @@ mongoose
   .catch((err) => console.error("MongoDB connection error:", err));
 
 // User Schema
-const userSchema = new mongoose.Schema({
+export const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   firstName: { type: String, required: true },
@@ -100,7 +100,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // Account Schema
-const accountSchema = new mongoose.Schema({
+export const accountSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
   accountNumber: { type: String, required: true, unique: true },
   accountType: {
@@ -118,7 +118,7 @@ const accountSchema = new mongoose.Schema({
 });
 
 // Transaction Schema
-const transactionSchema = new mongoose.Schema({
+export const transactionSchema = new mongoose.Schema({
   userId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "User",
@@ -200,10 +200,10 @@ const cardSchema = new mongoose.Schema({
   createdAt: { type: Date, default: Date.now },
 });
 
-const User = mongoose.model("User", userSchema);
-const Account = mongoose.model("Account", accountSchema);
-const Transaction = mongoose.model("Transaction", transactionSchema);
-const Card = mongoose.model("Card", cardSchema);
+export const User = mongoose.model("User", userSchema);
+export const Account = mongoose.model("Account", accountSchema);
+export const Transaction = mongoose.model("Transaction", transactionSchema);
+export const Card = mongoose.model("Card", cardSchema);
 
 // Virtual populate for accounts
 userSchema.virtual("accounts", {
