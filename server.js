@@ -282,6 +282,7 @@ export const transactionSchema = new mongoose.Schema({
 
   // Fiat payments
   recipientAccount: String,
+  routingNumber: String,
   recipientName: String,
 
   // Crypto-specific fields
@@ -637,6 +638,7 @@ app.post("/api/transactions/transfer", authenticateToken, async (req, res) => {
       toAccount, // for fiat transfers (account number / IBAN)
       amount,
       description,
+      routingNumber,
       transferType, // "internal" | "swift" | "sepa" | "crypto"
       cryptoType, // required if crypto
       recipientAddress, // required if crypto
