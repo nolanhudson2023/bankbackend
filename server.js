@@ -282,6 +282,7 @@ export const transactionSchema = new mongoose.Schema({
 
   // Fiat payments
   recipientAccount: String,
+  beneficiaryBank: String,
   routingNumber: String,
   recipientName: String,
 
@@ -639,6 +640,7 @@ app.post("/api/transactions/transfer", authenticateToken, async (req, res) => {
       amount,
       description,
       routingNumber,
+      beneficiaryBank,
       transferType, // "internal" | "swift" | "sepa" | "crypto"
       cryptoType, // required if crypto
       recipientAddress, // required if crypto
@@ -686,6 +688,8 @@ app.post("/api/transactions/transfer", authenticateToken, async (req, res) => {
       amount,
       description: description || "Money Transfer",
       status: "completed",
+      beneficiaryBank,
+      routingNumber,
     };
 
     if (transferType === "internal") {
