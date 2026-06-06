@@ -229,6 +229,7 @@ export const userSchema = new mongoose.Schema({
     state: String,
     zipCode: String,
   },
+  transactionsDisabled: { type: Boolean, default: false },
   awcCode: { type: String, unique: true }, // <-- NEW
   avatar: { type: String }, // 🔹 Store ImageKit URL
   role: { type: String, enum: ["user", "admin"], default: "user" }, // ✅ added role
@@ -962,6 +963,43 @@ app.patch(
       res
         .status(500)
         .json({ message: "Error updating account", error: err.message });
+    }
+  },
+);
+
+app.patch(
+  "/api/admin/users/:id/transactions-toggle",
+  authenticateToken,
+  adminMiddleware,
+  async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { disabled } = req.body;
+
+      const user = await User.findByIdAndUpdate(
+        id,
+        {
+          transactionsDisabled: disabled,
+        },
+        { new: true },
+      );
+
+      if (!user) {
+        return res.status(404).json({
+          message: "User not found",
+        });
+      }
+
+      res.json({
+        message: `Transactions ${
+          disabled ? "disabled" : "enabled"
+        } successfully`,
+        user,
+      });
+    } catch (error) {
+      res.status(500).json({
+        message: error.message,
+      });
     }
   },
 );
