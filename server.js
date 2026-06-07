@@ -561,6 +561,7 @@ app.post("/api/auth/verify-otp", async (req, res) => {
         lastName: user.lastName,
         role: user.role,
         awcCode: user.awcCode,
+        transactionsDisabled: user.transactionsDisabled,
       },
     });
   } catch (error) {
